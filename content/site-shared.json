@@ -1,0 +1,150 @@
+{
+  "siteName": "ActoSnug",
+  "displayName": "Acto Snug",
+  "tagline": "Because in your dreams every detail matters",
+  "sidebarHeading": "We let our work speak better for us",
+  "aboutFooterVerbatim": "From creative concept to flawless execution, we always feel privileged to host your family or corporate events . Being in event Industry we serve for family functions and assists companies and brands happily to remain your preferred top event management partner",
+  "logo": {
+    "local": "/images/brand/logo-512.png",
+    "sourceUrl": "https://actosnug.com/wp-content/uploads/2020/02/cropped-download-3.png",
+    "dimensions": "512x512",
+    "headerBannerLocal": "/images/brand/header-banner.jpg",
+    "headerBannerSource": "https://actosnug.com/wp-content/uploads/2026/03/cropped-AJY8751-01-scaled-1.jpg"
+  },
+  "phone": {
+    "display": "+91 6207890190",
+    "raw": "6207890190",
+    "telHref": "tel:+916207890190",
+    "whatsappHref": "https://wa.me/916207890190?text=Hi%20team%2C%20I%20am%20looking%20for"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedding Events",
+      "href": "/wedding-events/"
+    },
+    {
+      "label": "Modelling & Portfolio",
+      "href": "/modelling-portfolio/"
+    },
+    {
+      "label": "Corporate & Academic Events",
+      "href": "/corporateacademic-events/"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contact/"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "How it Works",
+      "href": "/how-it-works/"
+    },
+    {
+      "label": "FAQs",
+      "href": "/faqs/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about/"
+    },
+    {
+      "label": "Enquiry",
+      "href": "/enquiry/"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery-2/"
+    }
+  ],
+  "driveSamples": [
+    {
+      "label": "SFX Video Sample",
+      "href": "https://drive.google.com/drive/folders/1WruOtR_d4c1OUj5hime6toEIbUfr9-vp?usp=sharing"
+    },
+    {
+      "label": "Theme Decor Sample",
+      "href": "https://drive.google.com/drive/folders/17SX6sZManLAB5280LwxjP-tQjZCGl2Tm?usp=sharing"
+    },
+    {
+      "label": "E-Invitation Sample",
+      "href": "https://drive.google.com/drive/folders/1i8Rds6kosjrWfXUNOFi7a4vGDRHCpn9U?usp=sharing"
+    },
+    {
+      "label": "Fireworks Sample",
+      "href": "https://drive.google.com/drive/folders/1XyeliXHSdiq7b_ma1FE6ktEnyk2lASo3?usp=sharing"
+    }
+  ],
+  "removedLinks": [
+    {
+      "label": "Support Forum",
+      "href": "https://themegrill.com/support-forum/forum/spacious-free/",
+      "reason": "Leftover ThemeGrill theme link; removed per user request."
+    }
+  ],
+  "socials": [
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@actosnug"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/actosnug?utm_source=ig_web_button_share_sheet&igsh=MXVuZ2hpc3lzdjN5bQ=="
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/share/1EiQx7gP53/"
+    },
+    {
+      "label": "Google",
+      "href": "https://share.google/64snHRWwfZP9Vai2s"
+    }
+  ],
+  "youtubePlaylists": [
+    {
+      "title": "Pre Wed by Acto Snug",
+      "originalTitle": "PRE WED BY ACTO SNUG",
+      "listId": "PL5Li3Nvv57x5YyixXzoDbXOsYMEw8sYaJ",
+      "embedUrl": "https://www.youtube.com/embed/videoseries?list=PL5Li3Nvv57x5YyixXzoDbXOsYMEw8sYaJ"
+    },
+    {
+      "title": "Teaser by Acto Snug",
+      "originalTitle": "TEASER BY ACTO SNUG",
+      "listId": "PL5Li3Nvv57x7FPLXzDnQmob1dOro0Immm",
+      "embedUrl": "https://www.youtube.com/embed/videoseries?list=PL5Li3Nvv57x7FPLXzDnQmob1dOro0Immm"
+    },
+    {
+      "title": "Kids Shoot by Acto Snug",
+      "originalTitle": "KIDS SHOOT BY ACTO SNUG",
+      "listId": "PL5Li3Nvv57x6AAr0O8lJypgxM30nz-0wl",
+      "embedUrl": "https://www.youtube.com/embed/videoseries?list=PL5Li3Nvv57x6AAr0O8lJypgxM30nz-0wl"
+    }
+  ],
+  "heroSlidesVerbatim": [
+    {
+      "title": "Rejoice Wedding Moments",
+      "description": "We understand it's special day of your life and our team of expert event managers takes care to get such wonderful moments captured well .",
+      "image": "/images/hero/slide-1-wedding.jpg"
+    },
+    {
+      "title": "Capturing Colors of Life",
+      "description": "While you rely on us to make your function special , we leave no stone unturned to let you add more colors to your life and let you enjoy your events , programs and functions .",
+      "image": "/images/hero/slide-2-colors.jpg"
+    },
+    {
+      "title": "Plan your corporate events with Us",
+      "description": "We let you enjoy your office/team events and take care of complete function - no matter it's small or big functions, get together , seminars, annual function , product launch or client  and vendor partner meet, we handle them easily",
+      "image": "/images/hero/slide-3-corporate.jpg"
+    },
+    {
+      "title": "Empowering Moments and Events",
+      "description": "Our energetic team cares to make your special event , amazing and outstanding. We handle all events and parties like birthday parties, naming ceremony, wedding anniversary, house warming , reception function , employee engagement, farewell and outdoor events for groups .",
+      "image": "/images/hero/slide-4-fest.jpg"
+    }
+  ],
+  "analyticsIdOnOldSite": "G-BQR6J0TJLC"
+}

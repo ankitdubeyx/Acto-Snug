@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*.local
+.DS_Store
+*.tsbuildinfo
+hairline/hairline-*-look.png
+hairline/hairline-*-blind.png
+hairline/hairline-*-motion.png
+hairline/hairline-*-rest.png
+hairline/hairline-*-answer.png
+.hallmark/before
+.hallmark/after
