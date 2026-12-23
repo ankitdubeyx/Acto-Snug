@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.hallmark
+content
+hairline/hairline-*-look.png
+hairline/hairline-*-blind.png
+hairline/hairline-*-motion.png
+.env*.local

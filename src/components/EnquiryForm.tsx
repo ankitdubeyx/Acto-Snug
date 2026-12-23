@@ -1,16 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, Phone } from 'lucide-react';
+import { Check, CheckCircle2, Copy, MessageCircle } from 'lucide-react';
 import { ENQUIRY_CONTENT } from '@/data/pages';
-import { SITE } from '@/data/site';
+import { buildWhatsAppUrl, formatEnquiryWhatsAppMessage } from '@/lib/whatsapp';
 
 interface EnquiryErrors {
-  fullName?: string[];
-  mobile?: string[];
-  preferredCallTime?: string[];
-  eventType?: string[];
-  services?: string[];
+  fullName?: string;
+  mobile?: string;
+  eventType?: string;
 }
 
 export function EnquiryForm() {
@@ -21,10 +19,9 @@ export function EnquiryForm() {
   const [services, setServices] = useState<string[]>([]);
   const [website, setWebsite] = useState('');
   const startedAtRef = useRef<number>(Date.now());
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [feedback, setFeedback] = useState('');
   const [fieldErrors, setFieldErrors] = useState<EnquiryErrors>({});
+  const [prepared, setPrepared] = useState<{ url: string; text: string } | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     startedAtRef.current = Date.now();
@@ -36,57 +33,59 @@ export function EnquiryForm() {
     );
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus('idle');
-    setFeedback('');
     setFieldErrors({});
-    setSubmitting(true);
+    setCopied(false);
 
+    if (website.trim().length > 0) return;
+    if (Date.now() - startedAtRef.current < 800) return;
+
+    const errors: EnquiryErrors = {};
+    const cleanName = fullName.trim();
+    const cleanMobile = mobile.trim().replace(/[\s\-+()]/g, '').replace(/^91(?=\d{10}$)/, '');
+
+    if (cleanName.length < 2) errors.fullName = 'Please enter your full name.';
+    if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
+      errors.mobile = 'Please enter a valid 10-digit Indian mobile number.';
+    }
+    if (!ENQUIRY_CONTENT.eventTypes.includes(eventType)) {
+      errors.eventType = 'Please select a valid event type.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setPrepared(null);
+      return;
+    }
+
+    const formattedCallTime = preferredCallTime
+      ? new Date(preferredCallTime).toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        })
+      : '';
+
+    const text = formatEnquiryWhatsAppMessage({
+      fullName: cleanName,
+      mobile: cleanMobile,
+      preferredCallTime: formattedCallTime,
+      eventType,
+      services,
+    });
+    const url = buildWhatsAppUrl(text);
+    setPrepared({ url, text });
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  async function handleCopy() {
+    if (!prepared) return;
     try {
-      const res = await fetch('/api/enquiry/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName,
-          mobile,
-          preferredCallTime,
-          eventType,
-          services,
-          website,
-          startedAt: startedAtRef.current,
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: EnquiryErrors;
-      };
-
-      if (!res.ok || !data.ok) {
-        setStatus('error');
-        setFeedback(
-          data.error || 'Could not send your enquiry right now. Please call +91 6207890190.',
-        );
-        if (data.fieldErrors) setFieldErrors(data.fieldErrors);
-        return;
-      }
-
-      setStatus('success');
-      setFeedback(
-        'Your enquiry has been sent. One of our team members will connect with you on your preferred date and time.',
-      );
-      setFullName('');
-      setMobile('');
-      setPreferredCallTime('');
-      setEventType(ENQUIRY_CONTENT.eventTypes[0]);
-      setServices([]);
-      startedAtRef.current = Date.now();
+      await navigator.clipboard.writeText(prepared.text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus('error');
-      setFeedback('Network error while sending your enquiry. Please try again or call +91 6207890190.');
-    } finally {
-      setSubmitting(false);
+      setCopied(false);
     }
   }
 
@@ -95,7 +94,7 @@ export function EnquiryForm() {
       onSubmit={handleSubmit}
       noValidate
       className="space-y-6 rounded-2xl border border-hairline bg-ivory p-6 sm:p-10"
-      aria-label="Event enquiry form"
+      aria-label="Event enquiry via WhatsApp form"
     >
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="enquiry-website">Leave this field empty</label>
@@ -123,15 +122,15 @@ export function EnquiryForm() {
           placeholder="Abhay Singh"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          aria-invalid={Boolean(fieldErrors.fullName?.length)}
+          aria-invalid={Boolean(fieldErrors.fullName)}
           aria-describedby="enquiry-fullname-help"
           className="form-field"
         />
         <p id="enquiry-fullname-help" className="text-sm text-ink-muted">
           Write your full name here, for example Abhay Singh.
         </p>
-        {fieldErrors.fullName?.[0] ? (
-          <p className="text-sm text-error">{fieldErrors.fullName[0]}</p>
+        {fieldErrors.fullName ? (
+          <p className="text-sm text-error">{fieldErrors.fullName}</p>
         ) : null}
       </div>
 
@@ -150,15 +149,15 @@ export function EnquiryForm() {
             placeholder="6207890190"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
-            aria-invalid={Boolean(fieldErrors.mobile?.length)}
+            aria-invalid={Boolean(fieldErrors.mobile)}
             aria-describedby="enquiry-mobile-help"
             className="form-field tabular-nums"
           />
           <p id="enquiry-mobile-help" className="text-sm text-ink-muted">
             Mention your present 10-digit mobile number, for example 6207890190.
           </p>
-          {fieldErrors.mobile?.[0] ? (
-            <p className="text-sm text-error">{fieldErrors.mobile[0]}</p>
+          {fieldErrors.mobile ? (
+            <p className="text-sm text-error">{fieldErrors.mobile}</p>
           ) : null}
         </div>
 
@@ -203,8 +202,8 @@ export function EnquiryForm() {
         <p id="enquiry-eventtype-help" className="text-sm text-ink-muted">
           Kindly select the desired event type. For any other event, select Others.
         </p>
-        {fieldErrors.eventType?.[0] ? (
-          <p className="text-sm text-error">{fieldErrors.eventType[0]}</p>
+        {fieldErrors.eventType ? (
+          <p className="text-sm text-error">{fieldErrors.eventType}</p>
         ) : null}
       </div>
 
@@ -239,35 +238,60 @@ export function EnquiryForm() {
         </div>
       </fieldset>
 
-      {status === 'success' ? (
+      {prepared ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-xl border border-success-border bg-success-bg p-4 text-sm text-success"
+          className="space-y-3 rounded-xl border border-success-border bg-success-bg p-4 text-sm text-success"
         >
-          <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-          <p>{feedback}</p>
-        </div>
-      ) : null}
-
-      {status === 'error' ? (
-        <div
-          role="alert"
-          className="flex items-start gap-3 rounded-xl border border-error-border bg-error-bg p-4 text-sm text-error"
-        >
-          <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-          <div className="space-y-1">
-            <p>{feedback}</p>
-            <a href={SITE.phone.telHref} className="inline-flex items-center gap-1.5 font-medium underline underline-offset-2">
-              <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span>{SITE.phone.display}</span>
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+            <p>
+              Your enquiry is ready to send on WhatsApp. Press Send inside WhatsApp to reach our team.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 pl-7">
+            <a
+              href={prepared.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-wa px-3.5 py-1.5 text-sm font-medium text-ink-inverse transition-colors hover:bg-wa-hover"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span>Open WhatsApp</span>
             </a>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-success-border bg-ivory px-3.5 py-1.5 text-sm font-medium text-success transition-colors hover:bg-paper"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Copy enquiry</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       ) : null}
 
-      <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto">
-        {submitting ? 'Submitting...' : 'Submit enquiry'}
-      </button>
+      <div className="space-y-2">
+        <button
+          type="submit"
+          className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-[10px] bg-wa px-5 py-2.5 text-[0.9375rem] font-medium text-ink-inverse transition-colors hover:bg-wa-hover"
+        >
+          <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          <span>Send on WhatsApp</span>
+        </button>
+        <p className="text-xs text-ink-muted">
+          Opens WhatsApp with your enquiry details prefilled. Email submissions are currently disabled.
+        </p>
+      </div>
     </form>
   );
 }

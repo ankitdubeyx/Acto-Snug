@@ -12,11 +12,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-## Email delivery (Contact & Enquiry forms)
+## Contact & Enquiry forms
 
-Both `/contact/` and `/enquiry/` submit to Next.js Route Handlers (`/api/contact/` and `/api/enquiry/`) using **Resend**, with Zod validation, honeypot trap, submit-timing check, per-IP rate limiting, and optional Cloudflare Turnstile verification.
-
-Set these variables in `.env.local` (and in your hosting provider):
+Both `/contact/` and `/enquiry/` currently validate inputs and open a prefilled **WhatsApp** message to `+91 6207890190` (with an inline **Open WhatsApp** link and **Copy** fallback). Email delivery is currently disabled; the server-side Resend routes (`/api/contact/` and `/api/enquiry/`) remain in the repo if you want to enable email later by adding these variables in `.env.local` (and in Vercel):
 
 - `RESEND_API_KEY` — API key from Resend
 - `CONTACT_TO_EMAIL` — receiving email address for queries & enquiries
